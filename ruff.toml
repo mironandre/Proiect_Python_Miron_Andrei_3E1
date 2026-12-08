@@ -1,0 +1,13 @@
+line-length = 100
+target-version = "py312"
+extend-exclude = ["alembic/versions", "alembic/env.py"]
+
+[lint]
+select = ["E", "F", "I", "UP", "B", "W"]
+# B008: FastAPI uses function calls (Depends/Query) as argument defaults.
+# UP042: str+Enum is intentional for JSON serialisation compatibility.
+# UP046: Generic[T] matches the normative schema definitions in the spec.
+ignore = ["B008", "UP042", "UP046"]
+
+[lint.per-file-ignores]
+"tests/*" = ["B011"]
