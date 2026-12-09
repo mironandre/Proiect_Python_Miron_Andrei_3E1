@@ -164,3 +164,29 @@ def assign(session_factory):
         return row
 
     return _assign
+
+
+@pytest_asyncio.fixture
+def make_exercise(session_factory):
+    """Insert an exercise directly; returns the ORM row."""
+    from tests import factories
+
+    async def _make(created_by: User, **overrides):
+        async with session_factory() as session:
+            return await factories.create_exercise(session, created_by, **overrides)
+
+    return _make
+
+
+@pytest_asyncio.fixture
+def make_plan(session_factory):
+    """Insert a plan with exercises directly; returns the ORM row."""
+    from tests import factories
+
+    async def _make(patient: User, doctor: User, exercises, **overrides):
+        async with session_factory() as session:
+            return await factories.create_plan(
+                session, patient, doctor, exercises, **overrides
+            )
+
+    return _make

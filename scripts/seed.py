@@ -5,16 +5,16 @@ from __future__ import annotations
 import argparse
 import asyncio
 
-from app.db.seed import seed_admin
+from app.db.seed import seed_admin, seed_demo, seed_exercises
 from app.db.session import async_session_factory
 
 
 async def _run(demo: bool) -> None:
     async with async_session_factory() as db:
         await seed_admin(db)
+        await seed_exercises(db)
         if demo:
-            # Demo data (exercises, patients, plans) is seeded from Phase 2+.
-            pass
+            await seed_demo(db)
 
 
 def main() -> None:
