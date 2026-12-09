@@ -190,3 +190,27 @@ def make_plan(session_factory):
             )
 
     return _make
+
+
+@pytest_asyncio.fixture
+def session_env(make_user, assign, make_exercise, make_plan):
+    """Set up a patient with an active plan containing one exercise.
+
+    Returns a dict with ``patient``, ``doctor``, ``exercise``, ``plan`` and the
+    ``plan_exercise_id``.
+    """
+
+    async def _env(**exercise_overrides):
+        doctor, _ = await make_user("doctor", verified=True)
+        patient, _ = await make_user("patient")
+        await assign(doctor, patient)
+        exercise = await make_exercise(doctor, **exercise_overrides)
+        plan = await make_plan(patient, doctor, [exercise])
+        return {
+            "patient": patient,
+            "doctor": doctor,
+            "exercise": exercise,
+            "plan": plan,
+        }
+
+    return _env
